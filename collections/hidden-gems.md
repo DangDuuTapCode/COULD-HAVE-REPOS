@@ -3,8 +3,8 @@ High-craft, focused repositories that solve specific engineering problems with u
 **Selection Criteria:** High code quality, thoughtful ergonomics, and strong practical utility.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [astral-sh/uv](../categories/developer-tools.md) | Replaces a fragmented Python packaging toolchain with a single, coherent, ultra-fast Rust binary. |
 | [jesseduffield/lazygit](../categories/developer-tools.md) | Turns complex Git interactive rebases and hunk staging into effortless single-keystroke workflows. |
 | [pola-rs/polars](../categories/data-science.md) | Brings query-optimized, multi-threaded Arrow execution to Python and Rust data workflows. |
