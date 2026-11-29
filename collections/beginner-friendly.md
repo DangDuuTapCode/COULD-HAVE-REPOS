@@ -3,8 +3,8 @@ Repositories with exceptionally clear documentation, readable code, and structur
 **Selection Criteria:** Low setup friction, self-contained examples, and strong educational clarity.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [AtsushiSakai/PythonRobotics](../categories/robotics.md) | Self-contained Python scripts with animations make complex robotics math immediately intuitive. |
 | [codecrafters-io/build-your-own-x](../categories/education-learning.md) | Guides learners step-by-step through building familiar tools from scratch. |
 | [EbookFoundation/free-programming-books](../categories/education-learning.md) | Offers a welcoming first-time contributor workflow and free learning materials in dozens of languages. |
