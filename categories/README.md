@@ -20,6 +20,7 @@ Categories organize repositories by their **primary technical domain**—what th
 | Category | File | Focus Areas |
 | :--- | :--- | :--- |
 | Artificial Intelligence | [artificial-intelligence.md](artificial-intelligence.md) | LLM runtimes, agent orchestration, reasoning frameworks, multimodal interfaces |
+| Harness | [harness.md](harness.md) | Agent harness architecture, recursive orchestration, and evaluation environments |
 | Machine Learning | [machine-learning.md](machine-learning.md) | Deep learning frameworks, classical ML, experiment tracking, model interoperability |
 | Robotics | [robotics.md](robotics.md) | ROS 2 middleware, kinematics, autonomous navigation, physics simulation |
 | Software Engineering | [software-engineering.md](software-engineering.md) | System design, architectural patterns, durable execution, engineering roadmaps |

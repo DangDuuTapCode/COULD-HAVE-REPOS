@@ -21,14 +21,16 @@ Every repository entry carries one of four statuses:
 
 ## Periodic Audit Cadence
 
-* **Quarterly Link & Status Check:** Verify that all external GitHub URLs return `HTTP 200`, have not been transferred to unrelated owners, and reflect accurate maintenance status.
-* **Duplicate & Formatting Check:** Confirm alphabetical ordering, consistent 6-column Markdown table syntax, and zero duplicate repository URLs across `categories/`.
-* **Collection Sync:** Ensure every repository referenced in `collections/` still exists in its corresponding `categories/` file.
+* **Automated Weekly Audit:** GitHub Actions checks category table structure, duplicate primary entries, collection-to-category references, local Markdown links, and upstream repository metadata. It runs weekly and on pushes and pull requests.
+* **Quarterly Editorial Review:** A maintainer reviews language labels, license evidence, project descriptions, lifecycle classifications, ownership transfers, and whether each entry still meets the curation criteria.
+* **Collection Sync:** Every repository referenced in `collections/` must have exactly one primary entry in `categories/`, and the collection must link to that correct category.
 
 ---
 
-## Future Automation Readiness
+## Automated Audit Scope
 
-The directory structure is intentionally designed to support lightweight GitHub Actions automation later without structural changes:
-* Standardized `[owner/repo](https://github.com/owner/repo)` links allow automated URL and GitHub API status verification.
-* Uniform 6-column Markdown tables allow automated linting for duplicate entries, alphabetical sorting, and valid status enums.
+The implementation lives in `scripts/audit_repositories.py` and `.github/workflows/repository-audit.yml`.
+
+* Structural errors fail the workflow, including malformed category rows, duplicate primary entries, broken local links, and collection references that do not match the primary category.
+* Metadata differences are reported as warnings for human review. GitHub's detected language, license field, archive flag, and last-push timestamp are useful signals, but they do not replace inspection of the upstream project.
+* The audit does not execute third-party code, assess software security, or guarantee that a project is production-ready.

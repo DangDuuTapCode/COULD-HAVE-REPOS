@@ -7,6 +7,7 @@ This document defines the exact scope boundaries for every category in `categori
 ## Domain Scope Boundaries
 
 * **Artificial Intelligence (`artificial-intelligence.md`):** LLM orchestration, agent frameworks, local LLM runtimes, inference servers, and multimodal reasoning interfaces.
+* **Harness (`harness.md`):** Agent harness architecture, recursive harness composition, and research focused on evaluating or improving the environments and control layers around autonomous agents.
 * **Machine Learning (`machine-learning.md`):** Tensor and deep learning frameworks, classical ML algorithms, model serialization standards, and experiment tracking.
 * **Robotics (`robotics.md`):** Robot middleware (ROS/ROS 2), kinematics, SLAM, autonomous navigation, flight controllers, and rigid-body physics simulators.
 * **Software Engineering (`software-engineering.md`):** System design guides, architectural patterns, durable workflow engines, and software engineering career roadmaps.
@@ -34,7 +35,9 @@ When a repository could reasonably fit two categories, apply these rules in orde
 
 ## Adding New Categories
 
-A new category file is created only when:
+A new category file is normally created only when:
 1. At least **five** verified repositories qualify for the domain.
 2. Placing them in existing categories would cause significant ambiguity or clutter.
 3. A clear scope boundary is added to this document and `categories/README.md`.
+
+**Maintainer-approved exception:** A distinct emerging research area may receive a specialist category before reaching five entries when its technical scope cannot be represented accurately by an existing category. Such a category must remain narrowly scoped and should be reassessed as the directory grows. The Harness category currently follows this exception.
