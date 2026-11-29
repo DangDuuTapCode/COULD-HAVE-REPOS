@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Audit repository entries, collection references, and local Markdown links.
+"""Audit canonical repository entries, collection references, and local links.
 
-Uses only the Python standard library. Metadata warnings are written to the
-GitHub Actions summary for human review; structural errors fail the workflow.
+Each upstream GitHub repository URL belongs in exactly one primary category
+file. Collections must point back to that category instead of repeating URLs.
 """
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ CATEGORY_DIR = ROOT / "categories"
 COLLECTION_DIR = ROOT / "collections"
 VALID_STATUSES = {"Active", "Mature", "Experimental", "Archived"}
 REPO_LINK = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
+CATEGORY_LINK = re.compile(r"\]\((\.\./categories/([A-Za-z0-9_.-]+\.md))\)")
+COLLECTION_ENTRY = re.compile(r"\[([^\]]+)\]\((\.\./categories/([A-Za-z0-9_.-]+\.md))\)")
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 ERRORS: list[str] = []
@@ -56,7 +58,7 @@ def collect_categories() -> tuple[dict[str, str], list[tuple[str, str, str, str]
         if path.name == "README.md":
             continue
         for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.lstrip().startswith("|") or "https://github.com/" not in line:
+            if not line.lstrip().startswith("|"):
                 continue
             cells = table_cells(line)
             match = REPO_LINK.search(cells[0]) if cells else None
@@ -83,22 +85,27 @@ def check_collections(primary: dict[str, str]) -> None:
         if path.name == "README.md":
             continue
         for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.lstrip().startswith("|") or "https://github.com/" not in line:
+            if not line.lstrip().startswith("|"):
                 continue
             cells = table_cells(line)
-            match = REPO_LINK.search(cells[0]) if cells else None
+            if len(cells) < 2:
+                continue
+            if "https://github.com/" in line:
+                report(
+                    f"{path.relative_to(ROOT)}:{line_number}: collection repeats an upstream GitHub URL; "
+                    "link to the primary category instead"
+                )
+                continue
+            match = COLLECTION_ENTRY.search(cells[0])
             if not match:
                 continue
-            slug = match.group(1).rstrip("/")
-            category_match = re.search(r"\.\./categories/([A-Za-z0-9_.-]+\.md)", cells[1]) if len(cells) > 1 else None
+            slug, category_file = match.group(1).strip(), match.group(3)
             if slug not in primary:
                 report(f"{path.relative_to(ROOT)}:{line_number}: collection entry {slug} has no primary category entry")
-            elif not category_match:
-                report(f"{path.relative_to(ROOT)}:{line_number}: missing primary category link for {slug}")
-            elif primary[slug] != category_match.group(1):
+            elif primary[slug] != category_file:
                 report(
-                    f"{path.relative_to(ROOT)}:{line_number}: {slug} links to "
-                    f"{category_match.group(1)}, but its primary entry is in {primary[slug]}"
+                    f"{path.relative_to(ROOT)}:{line_number}: {slug} links to {category_file}, "
+                    f"but its primary entry is in {primary[slug]}"
                 )
 
 
@@ -117,7 +124,6 @@ def check_local_links() -> None:
             resolved = (path.parent / relative).resolve()
             if not resolved.exists():
                 rel = path.relative_to(ROOT)
-                # Phase 1 issue/PR templates are intentionally outside this change set.
                 if ".github/" in target:
                     report(f"{rel}: unresolved Phase 1 template reference left unchanged: {target}", warning=True)
                 else:
@@ -162,7 +168,7 @@ def check_upstream_metadata(entries: list[tuple[str, str, str, str]]) -> None:
                 if now - pushed > timedelta(days=365):
                     report(
                         f"{slug}: marked Active, but last push was {pushed.date()} "
-                        f"(review lifecycle status)",
+                        "(review lifecycle status)",
                         warning=True,
                     )
             except ValueError:
@@ -176,11 +182,11 @@ def check_upstream_metadata(entries: list[tuple[str, str, str, str]]) -> None:
             )
 
 
-def write_summary() -> None:
+def write_summary(entry_count: int) -> None:
     lines = [
         "## COULD HAVE REPOS audit",
         "",
-        f"- Primary category entries checked: **{len_entries}**",
+        f"- Primary category entries checked: **{entry_count}**",
         f"- Upstream GitHub repositories queried: **{CHECKED}**",
         f"- Structural errors: **{len(ERRORS)}**",
         f"- Review warnings: **{len(WARNINGS)}**",
@@ -202,9 +208,8 @@ def write_summary() -> None:
 
 if __name__ == "__main__":
     primary_entries, entries = collect_categories()
-    len_entries = len(entries)
     check_collections(primary_entries)
     check_local_links()
     check_upstream_metadata(entries)
-    write_summary()
+    write_summary(len(entries))
     sys.exit(1 if ERRORS else 0)
