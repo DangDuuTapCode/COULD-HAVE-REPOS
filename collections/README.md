@@ -7,8 +7,9 @@ While [Categories](../categories/README.md) organize repositories by **technical
 ## Collection Rules
 
 1. **Cross-Domain Scope:** A collection may include repositories from any category.
-2. **Primary Category Requirement:** Every repository listed in a collection must already have a verified primary entry in `categories/`.
-3. **Clear Justification:** Each collection entry explains specifically *why* the repository belongs in that collection rather than repeating generic summaries.
+2. **Canonical Link Requirement:** Every collection entry must link to its one primary category entry. Collections must not repeat upstream GitHub repository URLs.
+3. **Single Source of Truth:** The only files that contain upstream repository URLs are the primary category files. A repository must never be duplicated across category files.
+4. **Clear Justification:** Each collection entry explains specifically *why* the repository belongs in that collection rather than repeating generic summaries.
 
 ---
 
