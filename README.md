@@ -17,6 +17,7 @@ Repositories are assigned to **one primary technical domain** based on their cor
 | Category | Primary Technical Scope |
 | -------- | ----------------------- |
 | [Artificial Intelligence](./categories/artificial-intelligence.md) | LLM tooling, autonomous agents, inference runtimes, and multimodal systems |
+| [Harness](./categories/harness.md) | Agent harness architecture, recursive orchestration, and evaluation environments |
 | [Machine Learning](./categories/machine-learning.md) | Model training frameworks, classical ML libraries, MLOps, and model standards |
 | [Robotics](./categories/robotics.md) | Kinematics, control systems, ROS packages, flight stacks, and physics simulation |
 | [Software Engineering](./categories/software-engineering.md) | System architecture, design patterns, workflow orchestration, and reliability |
