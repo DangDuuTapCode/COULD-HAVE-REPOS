@@ -3,8 +3,8 @@ Transparent, community-auditable open-source replacements for widely used propri
 **Selection Criteria:** OSI-approved licensing, feature parity for core workflows, and freedom from vendor lock-in.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [blender/blender](../categories/design-creative.md) | Full-featured open-source alternative to proprietary 3D modeling, animation, and VFX suites. |
 | [excalidraw/excalidraw](../categories/design-creative.md) | Lightweight, open-source alternative to proprietary online whiteboarding tools. |
 | [open-webui/open-webui](../categories/artificial-intelligence.md) | Self-hosted alternative to proprietary hosted AI chat interfaces. |
