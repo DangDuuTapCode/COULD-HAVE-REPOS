@@ -3,8 +3,8 @@ Foundational open-source repositories that established enduring architectural pa
 **Selection Criteria:** Demonstrated multi-year ecosystem impact, widespread adoption, and lasting technical influence.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [facebook/react](../categories/web-development.md) | Reshaped frontend architecture around declarative components and unidirectional state. |
 | [kubernetes/kubernetes](../categories/devops-cloud.md) | Established the declarative control-plane standard for cloud-native container orchestration. |
 | [llvm/llvm-project](../categories/computer-science.md) | Enabled a generation of modern compiled languages through modular compiler infrastructure. |
