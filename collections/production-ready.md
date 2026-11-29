@@ -3,8 +3,8 @@ Battle-tested repositories with mature release engineering, active maintenance, 
 **Selection Criteria:** Status of `Active` or `Mature`, strong automated test coverage, and widespread production deployment.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [duckdb/duckdb](../categories/data-science.md) | Delivers reliable, zero-dependency columnar SQL analytics in production data pipelines. |
 | [fastapi/fastapi](../categories/web-development.md) | Combines high throughput, automatic schema validation, and clear documentation for production APIs. |
 | [grafana/grafana](../categories/devops-cloud.md) | Industry-standard operational dashboarding and alerting for production infrastructure. |
