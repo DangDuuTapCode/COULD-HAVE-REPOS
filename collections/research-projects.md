@@ -3,8 +3,8 @@ Repositories originating from academic or industrial research labs that provide 
 **Selection Criteria:** Rigorous scientific grounding, reproducible implementations, and utility for researchers.
 ---
 ## Curated References
-| Repository | Primary Category | Why It Belongs Here |
-| :--- | :--- | :--- |
+| Repository (primary category reference) | Why It Belongs Here |
+| :--- | :--- |
 | [AtsushiSakai/PythonRobotics](../categories/robotics.md) | Implements peer-reviewed localization, SLAM, and motion planning algorithms for study and prototyping. |
 | [google-deepmind/mujoco](../categories/robotics.md) | Standard physics simulation benchmark for robotics control and reinforcement learning research. |
 | [huggingface/transformers](../categories/machine-learning.md) | Provides faithful reference implementations of thousands of peer-reviewed neural architectures. |
